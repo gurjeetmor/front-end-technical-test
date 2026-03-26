@@ -1,0 +1,11 @@
+<main class="todo-app">
+  <h1>To-Do List</h1>
+
+  <ul class="todo-list">
+    @for (item of items$ | async; track item.id) {
+      <app-todo-list-item [item]="item" (toggled)="onItemToggled($event)" />
+    } @empty {
+      <p class="empty-message">No to-do items found.</p>
+    }
+  </ul>
+</main>

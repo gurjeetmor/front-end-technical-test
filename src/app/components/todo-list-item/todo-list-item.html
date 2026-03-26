@@ -1,0 +1,11 @@
+<li class="todo-item" [class.completed]="item.completed">
+  <label class="todo-label">
+    <input
+      type="checkbox"
+      [checked]="item.completed"
+      (change)="toggleCompleted()"
+    />
+    <span class="todo-title">{{ item.title }}</span>
+  </label>
+  <p class="todo-description">{{ item.description }}</p>
+</li>

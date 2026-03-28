@@ -81,4 +81,9 @@ The second part of this test will take place in person. During that session, we'
 
 ---
 
+## Task Preview
+
+![alt text](src/assets/images/taskPreview.gif)
+---
+
 Thank you again for your time — we genuinely appreciate it. Good luck, and we look forward to seeing your submission!

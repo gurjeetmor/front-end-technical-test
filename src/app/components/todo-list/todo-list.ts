@@ -4,17 +4,20 @@ import { Observable, take } from 'rxjs';
 import { TodoItem } from '../../models/todo-item';
 import { TodoService } from '../../services/todo.service';
 import { TodoListItemComponent } from '../todo-list-item/todo-list-item';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-todo-list',
   templateUrl: './todo-list.html',
   styleUrl: './todo-list.css',
-  imports: [TodoListItemComponent, AsyncPipe]
+  imports: [TodoListItemComponent, AsyncPipe, FormsModule]
 })
 export class TodoListComponent implements OnInit {
   items$!: Observable<TodoItem[]>;
+  todoTitle: string = '';
+  todoDescription: string = '';
 
-  constructor(private readonly todoService: TodoService) {}
+  constructor(private readonly todoService: TodoService) { }
 
   ngOnInit(): void {
     this.todoService.loadItems().pipe(take(1)).subscribe();
@@ -26,7 +29,12 @@ export class TodoListComponent implements OnInit {
   }
 
   onItemAdded(title: string, description: string): void {
-    this.todoService.addItem(title, description);
+    if (title.trim()) {
+      this.todoService.addItem(title, description);
+      //Reset fields
+      this.todoTitle = '';
+      this.todoDescription = '';
+    }
   }
 
   onItemsReordered(items: TodoItem[]): void {

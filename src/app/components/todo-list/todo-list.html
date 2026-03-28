@@ -1,11 +1,27 @@
 <main class="todo-app">
-  <h1>To-Do List</h1>
+  <!-- Add TODO Item -->
+  <section class="todo-card add-item-card">
+    <header>
+      <h2>Add New Item</h2>
+    </header>
+    <div class="add-item-section">
+      <input type="text" [(ngModel)]="todoTitle" placeholder="Title" class="title-input">
+      <textarea [(ngModel)]="todoDescription" placeholder="Description" class="description-input"></textarea>
+      <button (click)="onItemAdded(todoTitle, todoDescription)" class="add-button">ADD ITEM</button>
+    </div>
+  </section>
 
-  <ul class="todo-list">
-    @for (item of items$ | async; track item.id) {
+  <!-- TODO list -->
+  <section class="todo-card list-card">
+    <header>
+      <h1>To-Do List</h1>
+    </header>
+    <ul class="todo-list">
+      @for (item of items$ | async; track item.id) {
       <app-todo-list-item [item]="item" (toggled)="onItemToggled($event)" />
-    } @empty {
+      } @empty {
       <p class="empty-message">No to-do items found.</p>
-    }
-  </ul>
+      }
+    </ul>
+  </section>
 </main>
